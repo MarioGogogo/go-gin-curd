@@ -1,0 +1,16 @@
+# 编译产物
+go-gin-curd
+server
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# 测试产物
+*.test
+*.out
+
+# 环境变量
+.env
+.env.local

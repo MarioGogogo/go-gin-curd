@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目初始化配置</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- 左侧功能区 -->
+        <div class="left-wrapper">
+            <!-- 配置表单 -->
+            <div class="config-panel">
+                <div class="panel-header">
+                    <h2>配置</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="form-group">
+                        <label>版本</label>
+                        <input type="text" id="version" value="{{.Config.Version}}" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>语言</label>
+                        <select id="lang">
+                            <option value="zh-CN" selected>简体中文</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+
+                    <div class="section-title">
+                        <span class="tag tag-blue">PostgreSQL配置</span>
+                    </div>
+                    <div class="form-group">
+                        <label>地址</label>
+                        <input type="text" id="pgsql1-host" value="{{.Config.PgSQL1.Host}}" placeholder="127.0.0.1:5432">
+                    </div>
+                    <div class="form-group">
+                        <label>用户</label>
+                        <input type="text" id="pgsql1-user" value="{{.Config.PgSQL1.User}}" placeholder="postgres">
+                    </div>
+                    <div class="form-group">
+                        <label>密码</label>
+                        <input type="password" id="pgsql1-password" value="{{.Config.PgSQL1.Password}}" placeholder="密码">
+                    </div>
+                    <div class="form-group">
+                        <label>数据库</label>
+                        <input type="text" id="pgsql1-db" value="{{.Config.PgSQL1.DBName}}" placeholder="数据库名">
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="btn-group">
+                        <button class="btn btn-green" id="btn-init" onclick="initProject()">初始化项目</button>
+                        <button class="btn btn-red" id="btn-cache" onclick="clearCache()">清除本地缓存</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 增删改查面板 -->
+            <div class="crud-panel">
+                <div class="panel-header">
+                    <h2>增删改查</h2>
+                </div>
+                <div class="panel-body">
+                    <!-- 工具栏 -->
+                    <div class="crud-toolbar">
+                        <div class="form-group">
+                            <label>选择表</label>
+                            <select id="crud-table" onchange="onTableChange()">
+                                <option value="">-- 请选择 --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>搜索</label>
+                            <input type="text" id="crud-search" placeholder="关键词..." onkeydown="if(event.key==='Enter')queryRecords()">
+                        </div>
+                        <div class="btn-group crud-btn-group">
+                            <button class="btn btn-blue" onclick="queryRecords()">查询</button>
+                            <button class="btn btn-green" onclick="openCreateModal()">新增</button>
+                        </div>
+                    </div>
+
+                    <!-- 数据表格 -->
+                    <div class="crud-table-wrapper">
+                        <table class="crud-table">
+                            <thead id="crud-thead"><tr></tr></thead>
+                            <tbody id="crud-tbody">
+                                <tr><td colspan="99" class="crud-empty">请先初始化项目并选择表</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 分页 -->
+                    <div class="crud-pagination">
+                        <span class="pagination-info" id="pagination-info"></span>
+                        <div class="pagination-btns">
+                            <button class="btn btn-sm" onclick="changePage(-1)">上一页</button>
+                            <button class="btn btn-sm" onclick="changePage(1)">下一页</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧日志区 -->
+        <div class="log-panel">
+            <div class="panel-header">
+                <h2>日志输出</h2>
+            </div>
+            <div class="panel-body">
+                <div id="log-area" class="log-area">
+                    <div class="log-item log-info">等待操作...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新增/编辑弹窗 -->
+    <div class="modal-overlay" id="modal-overlay" style="display:none;">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modal-title">新增记录</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer">
+                <button class="btn btn-default" onclick="closeModal()">取消</button>
+                <button class="btn btn-blue" onclick="submitModal()">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 删除确认弹窗 -->
+    <div class="modal-overlay" id="delete-overlay" style="display:none;">
+        <div class="modal-box modal-box-sm">
+            <div class="modal-header">
+                <h3>确认删除</h3>
+                <button class="modal-close" onclick="closeDeleteModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>确定要删除这条记录吗？此操作不可恢复。</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-default" onclick="closeDeleteModal()">取消</button>
+                <button class="btn btn-red" onclick="confirmDelete()">删除</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js?v=3"></script>
+</body>
+
+</html>
